@@ -3,7 +3,7 @@ import api from '../api/axiosConfig';
 import { AuthContext } from '../context/AuthContext';
 import {
   AppBar, Toolbar, Typography, Button, Container, Card, CardContent,
-  Rating, Box, Divider, Dialog, DialogTitle, DialogContent, DialogActions,
+  Box, Dialog, DialogTitle, DialogContent, DialogActions,
   TextField, CardMedia, MenuItem
 } from '@mui/material';
 import { styled } from '@mui/material/styles';
@@ -188,7 +188,6 @@ const Dashboard = () => {
                 setOpenAdd(true);
               }}
               size="small"
-              // CHANGE 1: ADDED MARGIN RIGHT FOR SPACING
               sx={{ mr: 2, borderColor: 'rgba(138,43,226,0.5)', border: '1px solid', color: '#a873ff' }}
             >
               Add Movie
@@ -258,7 +257,6 @@ const Dashboard = () => {
                 {/* Footer: Numeric Rating + Button */}
                 <Box sx={{ mt: 'auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
 
-                  {/* CHANGE 2: SHOW NUMERIC RATING */}
                   <Box sx={{ display: 'flex', alignItems: 'center' }}>
                     <Star size={14} fill="#8a2be2" color="#8a2be2" style={{ marginRight: 4 }} />
                     <Typography sx={{ color: '#fff', fontWeight: 600, fontSize: '0.9rem' }}>

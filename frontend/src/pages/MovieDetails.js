@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useContext } from 'react';
+import React, { useEffect, useState, useContext, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import api from '../api/axiosConfig';
 import { AuthContext } from '../context/AuthContext';
@@ -147,15 +147,7 @@ const MovieDetails = () => {
   const [deleteReviewOpen, setDeleteReviewOpen] = useState(false);
   const [deleteMovieOpen, setDeleteMovieOpen] = useState(false);
 
-  useEffect(() => {
-    if (movie) document.title = `${movie.title} | Cineverse`;
-  }, [movie]);
-
-  useEffect(() => {
-    fetchMovie();
-  }, [id]);
-
-  const fetchMovie = async () => {
+  const fetchMovie = useCallback(async () => {
     try {
       const res = await api.get(`/movies/${id}`);
       setMovie(res.data);
@@ -163,7 +155,15 @@ const MovieDetails = () => {
     } catch (err) {
       console.error("Error fetching movie details");
     }
-  };
+  }, [id]);
+
+  useEffect(() => {
+    if (movie) document.title = `${movie.title} | Cineverse`;
+  }, [movie]);
+
+  useEffect(() => {
+    fetchMovie();
+  }, [fetchMovie]);
 
   const avgRating = reviews.length > 0
     ? (reviews.reduce((acc, r) => acc + Number(r.rating), 0) / reviews.length).toFixed(1)
@@ -223,7 +223,7 @@ const MovieDetails = () => {
     }
   };
 
-  // DELETE MOVIE LOGIC (NEW CUSTOM MODAL LOGIC)
+  // DELETE MOVIE LOGIC
   const handleConfirmDeleteMovie = async () => {
     try {
       await api.delete(`/movies/${id}`);
@@ -357,7 +357,7 @@ const MovieDetails = () => {
         </DialogActions>
       </StyledDialog>
 
-      {/* --- DELETE MOVIE DIALOG (MODAL VERSION) --- */}
+      {/* --- DELETE MOVIE DIALOG --- */}
       <StyledDialog open={deleteMovieOpen} onClose={() => setDeleteMovieOpen(false)} maxWidth="xs">
         <WarningIconWrapper>
           <AlertCircle size={48} />
